@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cnnvp2micbbc1"]
+
+[ext_resource type="PackedScene" uid="uid://bi11b58dtfxqr" path="res://floor.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://by62ayif8lhw3" path="res://character.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://c7u0c2qv1twxl" path="res://fall_detector.gd" id="3_h2yge"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(2413, 20)
+
+[node name="Main" type="Node2D" unique_id=977177554]
+
+[node name="Floor" parent="." unique_id=1377047742 instance=ExtResource("1_ig7tw")]
+position = Vector2(983, 235)
+
+[node name="Floor2" parent="." unique_id=669625203 instance=ExtResource("1_ig7tw")]
+position = Vector2(336, 582)
+
+[node name="Floor3" parent="." unique_id=793245460 instance=ExtResource("1_ig7tw")]
+position = Vector2(698, 401)
+scale = Vector2(2.9760935, 0.71347624)
+
+[node name="Floor4" parent="." unique_id=1387808950 instance=ExtResource("1_ig7tw")]
+position = Vector2(1353, 401.00003)
+scale = Vector2(2.9760935, 0.71347624)
+
+[node name="Floor5" parent="." unique_id=1947039556 instance=ExtResource("1_ig7tw")]
+position = Vector2(1725.0001, 170.00005)
+scale = Vector2(2.9760935, 0.71347624)
+
+[node name="CharacterBody2D" parent="." unique_id=1592594606 instance=ExtResource("2_0xm2m")]
+position = Vector2(633, 288)
+
+[node name="FallDetector" type="Area2D" parent="." unique_id=26910581]
+position = Vector2(-58, 706)
+script = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallDetector" unique_id=1800847397]
+position = Vector2(1196.5, 0)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[connection signal="body_entered" from="FallDetector" to="FallDetector" method="_on_body_entered"]
