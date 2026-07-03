@@ -28,6 +28,7 @@ position = Vector2(1725.0001, 170.00005)
 scale = Vector2(2.9760935, 0.71347624)
 
 [node name="CharacterBody2D" parent="." unique_id=1592594606 instance=ExtResource("2_0xm2m")]
+modulate = Color(0.827451, 0.8235294, 0.627451, 1)
 position = Vector2(633, 288)
 
 [node name="FallDetector" type="Area2D" parent="." unique_id=26910581]
